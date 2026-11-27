@@ -1,0 +1,10 @@
+export const U=[{id:1,n:"Maxwell Githinji",r:"Admin"},{id:2,n:"Amina Wanjiru",r:"Manager"},{id:3,n:"Brian Otieno",r:"Member"},{id:4,n:"Cynthia Achieng",r:"Member"},{id:5,n:"Dennis Kamau",r:"Member"},{id:6,n:"Esther Njeri",r:"Viewer"}];
+export const P=[{id:1,n:"Website Revamp"},{id:2,n:"SACCO Portal"},{id:3,n:"Mobile App"},{id:4,n:"Content Calendar"}];
+export const ST=["To do","In progress","In review","Done"],PR=["Low","Medium","High","Urgent"],LB=["bug","content","design","backend","research"];
+export const pc={Low:"g",Medium:"",High:"w",Urgent:"e"};
+export const day=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+export const diff=s=>Math.round((new Date(s)-new Date(day(0)))/864e5);
+export const nm=id=>(U.find(u=>u.id===+id)||{n:"Unassigned"}).n;
+export const TT=["Fix login redirect","Draft homepage copy","Design loan calculator","Set up M-Pesa callback","Review member onboarding flow","Write release notes","Audit user permissions","Migrate image assets","Update FAQ page","Test USSD menu","Prepare monthly report","Optimise search index","Create push notification templates","Approve blog post"];
+export const T0=Array.from({length:42},(_,i)=>({id:i+1,title:TT[i%14]+(i>=14?" #"+(Math.floor(i/14)+1):""),desc:"Mock task "+(i+1)+" for end-to-end testing.",assignee:(i%5)+1,project:(i%4)+1,status:ST[i%4===3?3:(i*3)%3],priority:PR[(i*7)%4],due:day((i*5)%27-6),label:LB[i%5],blockedBy:i%9===0&&i>0?i:"",comments:i%6===0?[{u:2,x:"Please prioritise this one."}]:[]}));
+export const DS={email:"",enabled:true,minPriority:"High",leadDays:2,digestTime:"08:00",frequency:"Daily digest",inapp:true};
